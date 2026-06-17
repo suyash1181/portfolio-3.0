@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suyash Saxena | AI • IoT • Electronics</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#07080d;
+    --card:rgba(18,22,34,.75);
+    --text:#eef2ff;
+    --sub:#a7b0c0;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 20% 20%,rgba(255,0,255,.08),transparent),
+        radial-gradient(circle at 80% 30%,rgba(0,255,180,.08),transparent),
+        radial-gradient(circle at 50% 90%,rgba(255,255,0,.08),transparent);
+    z-index:-2;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:0 40px;
+}
+
+section{
+    padding:90px 0;
+}
+
+h1,h2,h3{
+    font-family:'JetBrains Mono',monospace;
+}
+
+#hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.glow{
+    background:linear-gradient(
+        90deg,
+        #ff00ff,
+        #00ff99,
+        #ffd700,
+        #00ffff,
+        #ff00ff
+    );
+    background-size:400%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:neon 18s linear infinite;
+}
+
+@keyframes neon{
+    0%{background-position:0%;}
+    100%{background-position:400%;}
+}
+
+h1{
+    font-size:72px;
+    line-height:1.1;
+}
+
+.subtitle{
+    font-size:28px;
+    color:var(--sub);
+    margin:25px 0;
+    height:40px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.hero-text{
+    max-width:700px;
+    font-size:20px;
+    line-height:1.8;
+}
+
+.section-title{
+    font-size:42px;
+    margin-bottom:50px;
+    display:inline-block;
+    position:relative;
+}
+
+.section-title::after{
+    content:"";
+    position:absolute;
+    bottom:-12px;
+    left:0;
+    width:60%;
+    height:4px;
+    border-radius:10px;
+    background:linear-gradient(
+        90deg,
+        #ff00ff,
+        #00ff99,
+        #00ffff
+    );
+    animation:neon 18s linear infinite;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.card{
+    background:var(--card);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.08);
+    padding:35px;
+    border-radius:25px;
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:
+        0 0 20px rgba(255,0,255,.18),
+        0 0 40px rgba(0,255,180,.12);
+}
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:25px;
+}
+
+.skill{
+    padding:12px 20px;
+    border-radius:999px;
+    font-family:'JetBrains Mono', monospace;
+    border:1px solid rgba(255,255,255,.15);
+    transition:.3s;
+}
+
+.skill:hover{
+    transform:translateY(-4px);
+    box-shadow:0 0 20px rgba(255,0,255,.2);
+}
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.project{
+    background:var(--card);
+    padding:35px;
+    border-radius:25px;
+    transition:.35s;
+}
+
+.project:hover{
+    transform:translateY(-8px);
+}
+
+.project h3{
+    margin:15px 0;
+}
+
+footer{
+    text-align:center;
+    padding:70px 0;
+    color:var(--sub);
+}
+
+.status{
+    margin-top:20px;
+    font-size:18px;
+}
+
+#cursor{
+    font-size:30px;
+    animation:blink .7s infinite;
+    color: #00ff99;
+}
+
+@keyframes blink{
+    50%{ opacity:0; }
+}
+
+.mouse-glow{
+    position:fixed;
+    top: 0;
+    left: 0;
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    pointer-events:none;
+    background:radial-gradient(circle, rgba(255,0,255,.08), transparent 70%);
+    /* Shift center alignment directly in the CSS */
+    margin-left: -125px;
+    margin-top: -125px;
+    z-index:-1;
+    will-change: transform;
+}
+
+@media(max-width:900px){
+    .grid{ grid-template-columns:1fr; }
+    h1{ font-size:50px; }
+    .subtitle{ font-size:22px; }
+}
+</style>
+</head>
+<body>
+
+<div class="mouse-glow" id="glow"></div>
+
+<div class="container">
+
+    <section id="hero">
+        <p class="glow">> system.boot()</p>
+        <h1>I'm <span class="glow">Suyash Saxena</span></h1>
+        <div class="subtitle">
+            <span id="typing"></span><span id="cursor">|</span>
+        </div>
+        <p class="hero-text">
+            I love building intelligent systems, experimenting with AI, and creating electronics projects that connect software with the real world.
+        </p>
+    </section>
+
+    <section>
+        <h2 class="section-title">About Me</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Who Am I?</h3>
+                <br>
+                <p>I enjoy learning how technology works behind the scenes. I build projects, solve problems, and continuously explore new ideas.</p>
+            </div>
+            <div class="card">
+                <h3>Tech Stack</h3>
+                <div class="skills">
+                    <div class="skill">ESP32</div>
+                    <div class="skill">Arduino</div>
+                    <div class="skill">AI</div>
+                    <div class="skill">Python</div>
+                    <div class="skill">IoT</div>
+                    <div class="skill">Electronics</div>
+                    <div class="skill">Problem Solving</div>
+                    <div class="skill">Web Design</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Current Projects</h2>
+        <div class="projects">
+            <div class="project">
+                <h1>🌡️</h1>
+                <h3>Smart Weather Station</h3>
+                <p>Monitoring temperature and humidity with ESP32.</p>
+            </div>
+            <div class="project">
+                <h1>💡</h1>
+                <h3>Wi-Fi LED Controller</h3>
+                <p>Control devices wirelessly.</p>
+            </div>
+            <div class="project">
+                <h1>📡</h1>
+                <h3>IoT Dashboard</h3>
+                <p>Visualize live sensor data.</p>
+            </div>
+            <div class="project">
+                <h1>🤖</h1>
+                <h3>AI Experiments</h3>
+                <p>Learning and experimenting with AI.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Designed by Suyash Saxena © 2026</p>
+        <p class="status">✨ Status: Always Learning</p>
+    </footer>
+
+</div>
+
+<script>
+const words=[
+    "AI Explorer",
+    "ESP32 Builder",
+    "IoT Enthusiast",
+    "Creative Problem Solver",
+    "Technology Explorer"
+];
+
+let w=0;
+let l=0;
+let deleting=false;
+const t=document.getElementById("typing");
+
+function
